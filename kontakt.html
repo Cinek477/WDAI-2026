@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt · Kadry spod sceny</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="kontakt.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Marcin Podyma</a>
+      <nav class="links" aria-label="Nawigacja główna">
+        <a href="index.html">Start</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="kontakt.html" aria-current="page">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section" aria-labelledby="kontakt-tytul">
+      <div class="contact">
+        <h1 id="kontakt-tytul">Kontakt w sprawie akredytacji</h1>
+        <p>Podaj nazwę, datę i miejsce wydarzenia.</p>
+        <form class="form" id="formularz">
+          <label class="field" for="email">Twój e-mail
+            <input id="email" type="email" required autocomplete="email">
+          </label>
+          <label class="field" for="temat">Temat
+            <select id="temat" required>
+              <option value="">Wybierz temat</option>
+              <option>Akredytacja fotograficzna</option>
+              <option>Szczegóły wydarzenia</option>
+              <option>Inne</option>
+            </select>
+          </label>
+          <label class="field" for="wiadomosc">Wiadomość
+            <textarea id="wiadomosc" rows="4" required></textarea>
+          </label>
+          <button class="button primary" type="submit">Sprawdź formularz</button>
+          <p>To makieta. Możesz sprawdzić walidację, a dane zostaną w przeglądarce.</p>
+          <p class="feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>© Marcin Podyma</p></div>
+  </footer>
+</body>
+</html>

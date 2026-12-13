@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria koncertowa · Kadry spod sceny</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="galeria.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Marcin Podyma</a>
+      <nav class="links" aria-label="Nawigacja główna">
+        <a href="index.html">Start</a>
+        <a href="galeria.html" aria-current="page">Galeria</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section" aria-labelledby="galeria-tytul">
+      <h1 id="galeria-tytul">Galeria koncertowa</h1>
+      <div class="filters" role="group" aria-label="Filtruj zdjęcia według koncertu">
+        <button class="button" type="button" data-filtr="wszystkie" aria-pressed="true">Wszystkie</button>
+        <button class="button" type="button" data-filtr="quebo" aria-pressed="false">Ostatni Koncert Quebonafide</button>
+        <button class="button" type="button" data-filtr="mata" aria-pressed="false">Finał Mata2040</button>
+        <button class="button" type="button" data-filtr="oki" aria-pressed="false">MoshpitMember</button>
+      </div>
+      <div class="photos">
+        <figure class="photo" data-koncert="quebo">
+          <img src="https://cinek477.github.io/portfolio/assets/images/gallery/800px/quebonafide-warszawa-2025-06-28-02_thumb.jpg" alt="Quebonafide na scenie podczas ostatniego koncertu">
+          <figcaption>Quebonafide · PGE Narodowy</figcaption>
+        </figure>
+        <figure class="photo" data-koncert="mata">
+          <img src="https://cinek477.github.io/portfolio/assets/images/gallery/800px/mata-warszawa-2026-05-16_thumb.jpg" alt="Kadr z finału Mata2040 w Warszawie">
+          <figcaption>Mata · Finał Mata2040</figcaption>
+        </figure>
+        <figure class="photo" data-koncert="oki">
+          <img src="https://cinek477.github.io/portfolio/assets/images/gallery/800px/oki-moshpitmember-lodz-2026_thumb.webp" alt="Oki podczas koncertu MoshpitMember w Atlas Arenie">
+          <figcaption>Oki · Atlas Arena</figcaption>
+        </figure>
+        <figure class="photo" data-koncert="quebo">
+          <img src="https://cinek477.github.io/portfolio/assets/images/gallery/800px/quebo-ostatni-koncert-2025-03_thumb.webp" alt="Quebonafide w niebieskim świetle scenicznym">
+          <figcaption>Quebonafide · PGE Narodowy</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>© Marcin Podyma</p></div>
+  </footer>
+</body>
+</html>
