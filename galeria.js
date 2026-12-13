@@ -1,35 +1,27 @@
 // Nowe zdjęcie dodaj jako jeden wiersz: plik, artysta i opis dla czytnika ekranu.
 // Pusta lista artystów oznacza, że zdjęcie widać tylko w widoku „Wszystkie”.
 const artysci = ['OKI', 'MATA', 'QUEBO', 'BAMBI', 'SOBEL', 'OTSO'];
-const opisyArtystow = {
-  OKI: 'Raper z Lubina, autor albumów „PRODUKT47” i „ERA47”.',
-  MATA: 'Polski raper, który zakończył trasę #MATA2040 koncertem na PGE Narodowym.',
-  QUEBO: 'Quebonafide, polski raper i twórca widowiska „Akt II – Ostatni koncert”.',
-  BAMBI: 'Polska raperka, która łączy melodyjny wokal z rapem i elektroniką.',
-  SOBEL: 'Wokalista, kompozytor i autor tekstów. Zadebiutował albumem „Pułapka na motyle”.',
-  OTSO: 'Otsochodzi, raper z warszawskiego Tarchomina, autor „Nowego koloru” i „Tarcho Terror”.'
-};
-const portfolio = 'https://cinek477.github.io/portfolio/assets/images/gallery/800px/';
 
 const zdjecia = [
-  { plik: 'zdjecia/zdjecie-01.jpg', artysci: [], alt: 'Sylwetka artysty na pomarańczowo oświetlonej scenie', szer: 822, wys: 1462 },
-  { plik: 'zdjecia/zdjecie-02.jpg', artysci: [], alt: 'Trzy osoby na niebiesko oświetlonej scenie', szer: 1440, wys: 1440 },
-  { plik: 'zdjecia/zdjecie-03.jpg', artysci: [], alt: 'Artysta w jasnym stroju siedzi na scenie', szer: 221, wys: 221 },
-  { plik: 'zdjecia/zdjecie-04.jpg', artysci: [], alt: 'Artystka w czarnym stroju śpiewa do mikrofonu', szer: 220, wys: 220 },
-  { plik: 'zdjecia/zdjecie-05.jpg', artysci: [], alt: 'Artysta w białym stroju w niebieskim świetle', szer: 120, wys: 214 },
-  { plik: 'zdjecia/zdjecie-06.jpg', artysci: ['OKI'], alt: 'OKI na scenie MoshpitMember, czarno-biały kadr', szer: 822, wys: 1462 },
+  { plik: 'zdjecia/oki-krakow-na-scenie.jpg', artysci: ['OKI'], alt: 'OKI siedzi z mikrofonem na lustrzanej scenie w TAURON Arenie', szer: 822, wys: 1462 },
+  { plik: 'zdjecia/oki-krakow-niebieskie-swiatlo.jpg', artysci: ['OKI'], alt: 'OKI w białym stroju w niebieskim świetle', szer: 716, wys: 1272 },
+  { plik: 'zdjecia/oki-krakow-cieple-swiatlo.jpg', artysci: ['OKI'], alt: 'OKI w jasnym stroju śpiewa w ciepłym świetle', szer: 822, wys: 1462 },
+  { plik: 'zdjecia/oki-krakow-odbicie.jpg', artysci: ['OKI'], alt: 'OKI siedzi przed instrumentami, a jego sylwetka odbija się w scenie', szer: 716, wys: 716 },
+  { plik: 'zdjecia/zdjecie-02.jpg', artysci: ['OKI'], alt: 'OKI w bieli obok dwóch wykonawców na niebiesko oświetlonej scenie', szer: 1440, wys: 1440 },
+  { plik: 'zdjecia/zdjecie-06.jpg', artysci: ['OKI'], alt: 'Czarno-biały kadr OKI na scenie Moshpit Member', szer: 822, wys: 1462 },
   { plik: 'zdjecia/zdjecie-07.jpg', artysci: ['OKI'], alt: 'OKI z mikrofonem na podeście z napisem Moshpit Member', szer: 822, wys: 1462 },
   { plik: 'zdjecia/zdjecie-08.jpg', artysci: ['OKI'], alt: 'OKI przykuca na scenie oświetlonej na czerwono', szer: 822, wys: 1462 },
-  { plik: 'zdjecia/zdjecie-09.jpg', artysci: [], alt: 'Artysta w bieli śpiewa w ciepłym świetle', szer: 120, wys: 214 },
-  { plik: portfolio + 'oki-moshpitmember-lodz-2026_thumb.webp', artysci: ['OKI'], alt: 'OKI podczas koncertu MoshpitMember w Atlas Arenie' },
-  { plik: portfolio + 'mata-warszawa-2026-05-16_thumb.jpg', artysci: ['MATA'], alt: 'Kadr z finału Mata2040 w Warszawie' },
-  { plik: portfolio + 'quebonafide-warszawa-2025-06-28-02_thumb.jpg', artysci: ['QUEBO'], alt: 'Quebonafide na scenie podczas ostatniego koncertu' },
-  { plik: portfolio + 'quebo-ostatni-koncert-2025-03_thumb.webp', artysci: ['QUEBO'], alt: 'Quebonafide w niebieskim świetle scenicznym' },
-  { plik: portfolio + 'sobel-ostatni-koncert-quebo-2025_thumb.webp', artysci: ['SOBEL'], alt: 'Sobel na scenie podczas Ostatniego Koncertu Quebonafide' },
-  { plik: portfolio + 'oki-dopefest-rzeszow-2025_thumb.webp', artysci: ['OKI'], alt: 'OKI na scenie DopeFest 2025 w Rzeszowie' },
-  { plik: portfolio + 'd1ae5537-0767-4b20-8885-0c8eaeac96e8_thumb.jpg', artysci: ['MATA'], alt: 'Kadr z koncertu The Best of Mata' },
-  { plik: portfolio + 'quebonafide-warszawa-2025-06-28_thumb.jpg', artysci: ['QUEBO'], alt: 'Kadr z Ostatniego Koncertu Quebonafide na PGE Narodowym' },
-  { plik: portfolio + 'mata-quebo-ostatni-koncert-2025_thumb.webp', artysci: ['MATA', 'QUEBO'], alt: 'Mata i Quebonafide razem na scenie PGE Narodowego' }
+  { plik: 'zdjecia/oki-moshpitmember-lodz-2026.jpg', artysci: ['OKI'], alt: 'OKI podczas koncertu Moshpit Member w Atlas Arenie', szer: 822, wys: 1462 },
+  { plik: 'zdjecia/oki-dopefest-rzeszow-2025.jpg', artysci: ['OKI'], alt: 'OKI na scenie DopeFest 2025 w Rzeszowie', szer: 1462, wys: 1462 },
+  { plik: 'zdjecia/mata-warszawa-2026-05-16.jpg', artysci: ['MATA'], alt: 'Kadr z finału Mata2040 w Warszawie', szer: 721, wys: 1280 },
+  { plik: 'zdjecia/mata-the-best-of.jpg', artysci: ['MATA'], alt: 'Kadr z koncertu The Best of Mata', szer: 1251, wys: 2221 },
+  { plik: 'zdjecia/mata-quebo-ostatni-koncert-2025.jpg', artysci: ['MATA', 'QUEBO'], alt: 'Mata i Quebonafide razem na scenie PGE Narodowego', szer: 822, wys: 1462 },
+  { plik: 'zdjecia/quebonafide-warszawa-2025-06-28.jpg', artysci: ['QUEBO'], alt: 'Quebonafide na PGE Narodowym podczas Ostatniego Koncertu', szer: 1351, wys: 2400 },
+  { plik: 'zdjecia/quebonafide-warszawa-2025-06-28-02.jpg', artysci: ['QUEBO'], alt: 'Quebonafide na scenie podczas Ostatniego Koncertu', szer: 1351, wys: 2400 },
+  { plik: 'zdjecia/quebo-ostatni-koncert-2025-03.jpg', artysci: ['QUEBO'], alt: 'Quebonafide w niebieskim świetle scenicznym', szer: 721, wys: 1280 },
+  { plik: 'zdjecia/sobel-ostatni-koncert-quebo-2025.jpg', artysci: ['SOBEL'], alt: 'Sobel na scenie podczas Ostatniego Koncertu Quebonafide', szer: 824, wys: 1462 },
+  { plik: 'zdjecia/zdjecie-01.jpg', artysci: ['LEMON'], alt: 'Sylwetka artysty na pomarańczowo oświetlonej scenie', szer: 822, wys: 1462 },
+  { plik: 'zdjecia/artystka-w-czarnym-stroju.jpg', artysci: ['BAMBI'], alt: 'Artystka w czarnym stroju śpiewa do mikrofonu', szer: 716, wys: 716 }
 ];
 
 const filtry = document.querySelector('.filters');
@@ -50,18 +42,7 @@ for (const zdjecie of zdjecia) {
     obraz.height = zdjecie.wys;
   }
 
-  const podpis = document.createElement('figcaption');
-  if (zdjecie.artysci.length) {
-    const nazwa = document.createElement('strong');
-    nazwa.textContent = zdjecie.artysci.join(' i ');
-    const opis = document.createElement('span');
-    opis.textContent = zdjecie.artysci.map(artysta => opisyArtystow[artysta]).join(' ');
-    podpis.append(nazwa, opis);
-  } else {
-    podpis.textContent = zdjecie.alt;
-  }
-
-  karta.append(obraz, podpis);
+  karta.append(obraz);
   galeria.append(karta);
 }
 
@@ -78,9 +59,6 @@ function filtruj(artysta, aktywnyPrzycisk) {
   }
 
   pustyWidok.hidden = liczbaWidocznych > 0;
-  if (!liczbaWidocznych) {
-    pustyWidok.textContent = opisyArtystow[artysta] + ' Brak przypisanych zdjęć.';
-  }
 }
 
 for (const nazwa of ['Wszystkie', ...artysci]) {
