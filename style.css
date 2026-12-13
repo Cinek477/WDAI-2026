@@ -78,7 +78,6 @@ figure { margin: 0; }
 input, select, textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); padding: .65rem .8rem; font: inherit; }
 textarea { resize: vertical; }
 .form button { justify-self: start; }
-.feedback { margin: 0; color: var(--accent); }
 footer { border-top: 1px solid var(--border); border-bottom: 0; padding-block: 1.25rem; }
 footer p { margin: 0; }
 

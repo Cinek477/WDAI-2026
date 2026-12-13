@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kontakt · Kadry spod sceny</title>
   <link rel="stylesheet" href="style.css">
-  <script src="kontakt.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -24,12 +23,12 @@
       <div class="contact">
         <h1 id="kontakt-tytul">Kontakt w sprawie akredytacji</h1>
         <p>Podaj nazwę, datę i miejsce wydarzenia.</p>
-        <form class="form" id="formularz">
+        <form class="form" id="formularz" action="mailto:podyma.marcin33@gmail.com?subject=Zapytanie%20o%20akredytacj%C4%99" method="post" enctype="text/plain">
           <label class="field" for="email">Twój e-mail
-            <input id="email" type="email" required autocomplete="email">
+            <input id="email" name="E-mail do odpowiedzi" type="email" required autocomplete="email">
           </label>
           <label class="field" for="temat">Temat
-            <select id="temat" required>
+            <select id="temat" name="Temat" required>
               <option value="">Wybierz temat</option>
               <option>Akredytacja fotograficzna</option>
               <option>Szczegóły wydarzenia</option>
@@ -37,10 +36,9 @@
             </select>
           </label>
           <label class="field" for="wiadomosc">Wiadomość
-            <textarea id="wiadomosc" rows="4" required></textarea>
+            <textarea id="wiadomosc" name="Wiadomość" rows="4" required></textarea>
           </label>
           <button class="button primary" type="submit">Wyślij maila</button>
-          <p class="feedback" role="status"></p>
         </form>
       </div>
     </section>
