@@ -1,0 +1,87 @@
+@base = http://localhost:5173
+@catalog = http://127.0.0.1:5174
+# Podstaw id z odpowiedzi na „Dodaj link testowy”. Nie usuwaj przykładowych wpisów.
+@id = 0
+
+### Sprawdź serwer → 200 i {"status":"ok"}
+GET {{base}}/api/health
+
+### Zapisz link → 201 i nowy obiekt z id
+POST {{base}}/api/links
+Content-Type: application/json
+
+{"title":"Dokumentacja SQLite","url":"https://sqlite.org/docs.html"}
+
+### Odczytaj bibliotekę → 200 i lista linków
+GET {{base}}/api/links
+
+### Błędny adres → 400, nic się nie zapisuje
+POST {{base}}/api/links
+Content-Type: application/json
+
+{"title":"Błędny link","url":"abc"}
+
+### Własne id → 400, nic się nie zapisuje
+POST {{base}}/api/links
+Content-Type: application/json
+
+{"title":"Link z własnym ID","url":"https://example.com/","id":99}
+
+### Błędny JSON → 400
+POST {{base}}/api/links
+Content-Type: application/json
+
+{"title":
+
+### Dodaj link testowy — skopiuj zwrócone id do zmiennej @id
+POST {{base}}/api/links
+Content-Type: application/json
+
+{"title":"Link testowy","url":"https://example.com/"}
+
+### Odczytaj jeden wpis → 200; po usunięciu → 404
+GET {{base}}/api/links/{{id}}
+
+### Zmień tytuł i adres → 200, id bez zmian; po usunięciu → 404
+PUT {{base}}/api/links/{{id}}
+Content-Type: application/json
+
+{"title":"Zmieniony tytuł","url":"https://example.org/"}
+
+### Błędna edycja (URL) → 400, nic się nie zmienia
+PUT {{base}}/api/links/{{id}}
+Content-Type: application/json
+
+{"title":"Tego nie zapisz","url":"abc"}
+
+### Błędna edycja (dodatkowe id) → 400, nic się nie zmienia
+PUT {{base}}/api/links/{{id}}
+Content-Type: application/json
+
+{"title":"Tego też nie zapisz","url":"https://example.org/","id":99}
+
+### Niepoprawny identyfikator → 400
+GET {{base}}/api/links/abc
+
+### Usuń link testowy → 204 bez odpowiedzi; przy powtórzeniu → 404
+DELETE {{base}}/api/links/{{id}}
+
+### Licznik → 200 i {"count": liczba}
+GET {{base}}/api/links/count
+
+### Losowy link → 200 lub 404 przy pustej bazie
+GET {{base}}/api/links/random
+
+### Katalog bez tokenu → 401
+GET {{catalog}}/api/recommendations
+
+### Katalog z błędnym tokenem → 401
+GET {{catalog}}/api/recommendations
+Authorization: Bearer bledny-token
+
+### Katalog z tokenem z pliku .env → 200 i dwa linki
+GET {{catalog}}/api/recommendations
+Authorization: Bearer {{$dotenv CATALOG_TOKEN}}
+
+### Polecane przez web-lab → 200; zatrzymaj katalog i powtórz → 503
+GET {{base}}/api/recommendations
